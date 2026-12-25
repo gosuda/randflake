@@ -142,7 +142,8 @@ jobs:
     name: Publish Python package
     needs: release-build
     if: ${{ !cancelled() && needs.release-build.result == 'success' }}
-    runs-on: depot-ubuntu-24.04
+    # PyPI trusted publishing is only fully supported on GitHub-hosted runners.
+    runs-on: ubuntu-24.04
     permissions:
       id-token: write
     environment:
